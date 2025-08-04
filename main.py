@@ -93,7 +93,7 @@ class SensorGUI(QMainWindow):
     def closeEvent(self, event):
         """窗口关闭时停止线程"""
         self.modbus_thread.stop()
-        self.modbus_thread.wait(3000)  # 等待3秒
+        self.modbus_thread.wait(1000)  # 等待3秒
         event.accept()
 
 

@@ -229,7 +229,7 @@ class TempPlotWidget(QWidget):
         # 当前值显示
         self.value_label = QLabel("0.0°C")
         self.value_label.setAlignment(Qt.AlignCenter)
-        self.value_label.setStyleSheet("font-size: 18px; font-weight: bold;")
+        self.value_label.setStyleSheet("font-size: 45px; font-weight: bold;")
         control_layout.addWidget(self.value_label)
 
         main_layout.addWidget(control_widget)
@@ -250,11 +250,11 @@ class TempPlotWidget(QWidget):
 
     def setup_plot(self):
         self.ax = self.canvas.figure.add_subplot(111)
-        self.ax.set_title("温度", fontsize=12, color='r')
+        self.ax.set_title("Temperature", fontsize=12, color='r')
         self.ax.set_ylabel("°C", fontsize=9)
         self.ax.grid(True, alpha=0.3, linestyle='--', linewidth=0.5)
         self.ax.tick_params(axis='both', which='major', labelsize=8)
-        self.ax.set_xlabel("时间 (秒)", fontsize=8)
+        self.ax.set_xlabel("seconds", fontsize=8)
 
         self.x_data = []
         self.y_data = []
@@ -268,12 +268,12 @@ class TempPlotWidget(QWidget):
             self.y_data.pop(0)
 
         self.ax.clear()
-        self.ax.plot(self.x_data, self.y_data, 'r.-', markersize=4, linewidth=1.5, label='温度')
-        self.ax.set_title(f"温度: {temp:.1f}°C", fontsize=12, color='r')
+        self.ax.plot(self.x_data, self.y_data, 'r.-', markersize=4, linewidth=1.5, label='Temperature')
+        self.ax.set_title(f"Temperature: {temp:.1f}°C", fontsize=12, color='r')
         self.ax.set_ylabel("°C", fontsize=9)
         self.ax.grid(True, alpha=0.3, linestyle='--', linewidth=0.5)
         self.ax.tick_params(axis='both', which='major', labelsize=8)
-        self.ax.set_xlabel("时间 (秒)", fontsize=8)
+        self.ax.set_xlabel("seconds", fontsize=8)
         self.canvas.draw()
 
         self.value_label.setText(f"{temp:.1f}°C")
@@ -302,7 +302,7 @@ class RhPlotWidget(QWidget):
         # 当前值显示
         self.value_label = QLabel("0.0%")
         self.value_label.setAlignment(Qt.AlignCenter)
-        self.value_label.setStyleSheet("font-size: 30px; font-weight: bold;")
+        self.value_label.setStyleSheet("font-size: 50px; font-weight: bold;")
         control_layout.addWidget(self.value_label)
         
         main_layout.addWidget(control_widget)
@@ -323,11 +323,11 @@ class RhPlotWidget(QWidget):
 
     def setup_plot(self):
         self.ax = self.canvas.figure.add_subplot(111)
-        self.ax.set_title("湿度", fontsize=12, color='b')
+        self.ax.set_title("Humidity", fontsize=12, color='b')
         self.ax.set_ylabel("%", fontsize=9)
         self.ax.grid(True, alpha=0.3, linestyle='--', linewidth=0.5)
         self.ax.tick_params(axis='both', which='major', labelsize=8)
-        self.ax.set_xlabel("时间 (秒)", fontsize=8)
+        self.ax.set_xlabel("seconds", fontsize=8)
 
         self.x_data = []
         self.y_data = []
@@ -341,12 +341,12 @@ class RhPlotWidget(QWidget):
             self.y_data.pop(0)
 
         self.ax.clear()
-        self.ax.plot(self.x_data, self.y_data, 'b.--', markersize=4, linewidth=1.5, label='湿度')
-        self.ax.set_title(f"湿度: {rh:.1f}%", fontsize=12, color='b')
+        self.ax.plot(self.x_data, self.y_data, 'b.--', markersize=4, linewidth=1.5, label='Humidity')
+        self.ax.set_title(f"Humidity: {rh:.1f}%", fontsize=12, color='b')
         self.ax.set_ylabel("%", fontsize=9)
         self.ax.grid(True, alpha=0.3, linestyle='--', linewidth=0.5)
         self.ax.tick_params(axis='both', which='major', labelsize=8)
-        self.ax.set_xlabel("时间 (秒)", fontsize=8)
+        self.ax.set_xlabel("seconds", fontsize=8)
         self.canvas.draw()
 
         self.value_label.setText(f"{rh:.1f}%")

@@ -146,8 +146,9 @@ class ModbusPoller(QThread):
                                 self.data_received.emit(gas_name, concentration, temperature, humidity)
 
                                 logger.info(
-                                    f"[{gas_name}] 浓度:{concentration}{parsed['unit']}, "
-                                    f"状态:{status_msg}, 温度:{temperature}℃, 湿度:{humidity}%"
+                                    f"reg: {response.registers}, "
+                                    # f"[{gas_name}] 浓度:{concentration}{parsed['unit']}, "
+                                    # f"状态:{status_msg}, 温度:{temperature}℃, 湿度:{humidity}%"
                                 )
                             else:
                                 err_msg = f"设备 {addr} 请求失败: {response}"
