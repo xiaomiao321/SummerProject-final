@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/sensor/sensor_ui/build-sensor-default-Debug/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
