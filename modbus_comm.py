@@ -14,18 +14,18 @@ custom_gas_map = {
     3: "CH4",
     4: "H2",
     5: "C2H4",
-    6: "CH3OH"  # 注意：这里改为 CH3OH 以匹配 GUI
+    6: "CH3OH"  
 }
 
 def get_gas_name(gas_id):
-    return custom_gas_map.get(gas_id, "未知气体")
+    return custom_gas_map.get(gas_id, "Unknown gas")
 
 
 # ==================== 解析函数 ====================
 def parse_unit_and_decimal(value):
     unit_code = (value >> 12) & 0b1111
     decimal_code = (value >> 8) & 0b1111
-
+# 参考手册
     unit_map = {
         0b0000: 'ppm',
         0b0010: '%LEL',
@@ -40,31 +40,32 @@ def parse_unit_and_decimal(value):
         0b1100: 3
     }
 
-    unit = unit_map.get(unit_code, '未知单位')
+    unit = unit_map.get(unit_code, 'Unknown unit')
     decimals = decimal_map.get(decimal_code, 0)
     return {'unit': unit, 'decimals': decimals}
 
 
 def parse_status(state):
     status_map = {
-        0x00: "预热",
-        0x01: "正常",
-        0x02: "数据错误",
-        0x03: "传感器故障",
-        0x04: "预警",
-        0x05: "低报",
-        0x06: "高报",
-        0x07: "访问故障",
-        0x08: "超量程",
-        0x09: "需要标定",
-        0x0A: "超时",
-        0x0B: "STEL报警",
-        0x0C: "TWA报警",
-        0x0D: "保留",
-        0x0E: "保留",
-        0x0F: "通信故障"
+        0x00: "Preheat",
+        0x01: "Normal",
+        0x02: "Data error",
+        0x03: "Sensor fault",
+        0x04: "Warning",
+        0x05: "Low report",
+        0x06: "High report",
+        0x07: "Access fault",
+        0x08: "Over range",
+        0x09: "Calibration needed",
+        0x0A: "Timeout",
+        0x0B: "STEL alarm",
+        0x0C: "TWA alarm",
+        0x0D: "Reserved",
+        0x0E: "Reserved",
+        0x0F: "Communication fault"
     }
-    return status_map.get(state, "未知状态")
+    return status_map.get(state, "Unknown status")
+
 
 
 # ==================== 日志配置 ====================
@@ -87,8 +88,8 @@ class ModbusPoller(QThread):
     data_received = pyqtSignal(str, float, float, float)  # gas_name, concentration, temperature, humidity
     status_updated = pyqtSignal(str)  # 状态栏消息
     error_occurred = pyqtSignal(str)  # 错误消息
-
-    def __init__(self, port='COM6', parent=None):
+    myport = 'COM3'
+    def __init__(self, port=myport, parent=None):
         super().__init__(parent)
         self.port = port
         self.running = True
@@ -102,25 +103,25 @@ class ModbusPoller(QThread):
         read_count = 3
         interval = 0.5
 
-        self.status_updated.emit(f"Modbus 轮询启动，目标设备: 1-6")
+        self.status_updated.emit(f"Modbus polling... port: {self.port} target device: 1-6")
 
         while self.running:
             try:
                 if not client.connect():
-                    msg = f"无法连接到串口 {self.port}"
+                    msg = f"Cannot connect to serial port {self.port}"
                     logger.error(msg)
                     self.error_occurred.emit(msg)
                     time.sleep(5)
                     continue
 
-                logger.info("开始新一轮轮询")
-                self.status_updated.emit("开始新一轮轮询...")
+                logger.info("Start new polling loop...")
+                self.status_updated.emit("Start new polling loop...")
 
                 for addr in addresses:
                     if not self.running:
                         break
                     gas_name = get_gas_name(addr)
-                    logger.info(f"--- 开始轮询设备地址 {addr} ({gas_name}) ---")
+                    logger.info(f"--- Start polling {addr} ({gas_name}) ---")
 
                     for i in range(read_count):
                         if not self.running:
@@ -146,18 +147,18 @@ class ModbusPoller(QThread):
                                 self.data_received.emit(gas_name, concentration, temperature, humidity)
 
                                 logger.info(
-                                    f"reg: {response.registers}, "
+                                    f"reg: {response.registers}, " # 寄存器原始数据
                                     # f"[{gas_name}] 浓度:{concentration}{parsed['unit']}, "
                                     # f"状态:{status_msg}, 温度:{temperature}℃, 湿度:{humidity}%"
                                 )
                             else:
-                                err_msg = f"设备 {addr} 请求失败: {response}"
+                                err_msg = f"device {addr} request failed: {response}"
                                 logger.warning(err_msg)
-                                self.error_occurred.emit(f"设备 {addr} 通信失败")
+                                self.error_occurred.emit(f"device {addr} communication failed")
 
                         except Exception as e:
-                            logger.error(f"读取设备 {addr} 失败: {e}")
-                            self.error_occurred.emit(f"设备 {addr} 错误: {str(e)}")
+                            logger.error(f"read device {addr} failed: {e}")
+                            self.error_occurred.emit(f"device {addr} error: {str(e)}")
 
                         if i < read_count - 1:
                             time.sleep(interval)
@@ -166,19 +167,19 @@ class ModbusPoller(QThread):
                         break
 
                 if self.running:
-                    logger.info("本轮轮询结束，等待 2 秒...")
-                    self.status_updated.emit("等待下一轮...")
+                    logger.info("This polling loop ends, waiting 2 seconds...")
+                    self.status_updated.emit("Waiting for next loop...")
                     time.sleep(2)
 
             except KeyboardInterrupt:
-                logger.info("用户中断")
+                logger.info("User interrupt")
                 break
             except Exception as e:
-                logger.error(f"系统异常: {e}")
-                self.error_occurred.emit(f"系统错误: {str(e)}")
+                logger.error(f"System exception: {e}")
+                self.error_occurred.emit(f"System error: {str(e)}")
                 time.sleep(5)
             finally:
                 client.close()
 
-        logger.info("Modbus 轮询已停止")
-        self.status_updated.emit("Modbus 轮询已停止")
+        logger.info("Modbus polling stopped")
+        self.status_updated.emit("Modbus polling stopped")

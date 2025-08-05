@@ -1,9 +1,0 @@
-D:/sensor/sensor_ui/build-sensor-default-Debug/CMakeFiles/sensor.dir
-D:/sensor/sensor_ui/build-sensor-default-Debug/CMakeFiles/edit_cache.dir
-D:/sensor/sensor_ui/build-sensor-default-Debug/CMakeFiles/rebuild_cache.dir
-D:/sensor/sensor_ui/build-sensor-default-Debug/CMakeFiles/list_install_components.dir
-D:/sensor/sensor_ui/build-sensor-default-Debug/CMakeFiles/install.dir
-D:/sensor/sensor_ui/build-sensor-default-Debug/CMakeFiles/install/local.dir
-D:/sensor/sensor_ui/build-sensor-default-Debug/CMakeFiles/install/strip.dir
-D:/sensor/sensor_ui/build-sensor-default-Debug/CMakeFiles/sensor_autogen_timestamp_deps.dir
-D:/sensor/sensor_ui/build-sensor-default-Debug/CMakeFiles/sensor_autogen.dir

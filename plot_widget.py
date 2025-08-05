@@ -26,7 +26,7 @@ class GasPlotWidget(QWidget):
         self.max_points = max_points
         self.current_value = 0.0
 
-        # 默认报警值（可根据气体类型调整）
+        # 默认报警值
         self.upper_limit = self.get_default_upper(gas_name)
         self.lower_limit = self.get_default_lower(gas_name)
 
@@ -65,7 +65,7 @@ class GasPlotWidget(QWidget):
         self.title_label.setStyleSheet("font-size: 20px; color: #333;")
         control_layout.addWidget(self.title_label)
 
-        # 当前值显示（大字体）
+        # 当前值显示
         self.value_label = QLabel("0.00")
         self.value_label.setAlignment(Qt.AlignCenter)
         self.value_label.setStyleSheet(f"font-size: 24px; font-weight: bold; color: {self.color};")
@@ -79,7 +79,7 @@ class GasPlotWidget(QWidget):
         control_layout.addWidget(unit_label)
 
         # 报警状态指示灯
-        self.status_label = QLabel("正常")
+        self.status_label = QLabel("Normal")
         self.status_label.setAlignment(Qt.AlignCenter)
         self.status_label.setStyleSheet("""
             background: #dff0d8; color: #3c763d; padding: 6px;
@@ -93,7 +93,7 @@ class GasPlotWidget(QWidget):
 
         # 上限设置
         upper_layout = QHBoxLayout()
-        upper_layout.addWidget(QLabel("上限:"))
+        upper_layout.addWidget(QLabel("Upper limit:"))
         self.upper_spin = QDoubleSpinBox()
         self.upper_spin.setRange(0, 100000)
         self.upper_spin.setValue(self.upper_limit)
@@ -104,7 +104,7 @@ class GasPlotWidget(QWidget):
 
         # 下限设置
         lower_layout = QHBoxLayout()
-        lower_layout.addWidget(QLabel("下限:"))
+        lower_layout.addWidget(QLabel("Lower limit:"))
         self.lower_spin = QDoubleSpinBox()
         self.lower_spin.setRange(0, 100000)
         self.lower_spin.setValue(self.lower_limit)
@@ -126,7 +126,7 @@ class GasPlotWidget(QWidget):
         main_layout.addWidget(control_widget)
         main_layout.addWidget(chart_widget, stretch=1)
 
-        # 添加边框美化
+        # 添加边框
         self.setStyleSheet("""
             GasPlotWidget {
                 border: 1px solid #ddd;
@@ -137,7 +137,7 @@ class GasPlotWidget(QWidget):
 
     def setup_plot(self):
         self.ax = self.canvas.figure.add_subplot(111)
-        self.ax.set_title(f"{self.gas_name} 趋势", fontsize=10, pad=5)
+        self.ax.set_title(f"{self.gas_name} trend", fontsize=10, pad=5)
         self.ax.set_ylabel(f"{self.unit}", fontsize=8)
         self.ax.grid(True, alpha=0.3, linestyle='--', linewidth=0.5)
         self.ax.tick_params(axis='both', which='major', labelsize=7)
@@ -173,11 +173,11 @@ class GasPlotWidget(QWidget):
 
     def check_alarm_status(self, value):
         if value > self.upper_limit:
-            self.set_alarm_state("⚠️ 超限", "#f2dede", "#a94442")
+            self.set_alarm_state("⚠️ too high", "#f2dede", "#a94442")
         elif value < self.lower_limit:
-            self.set_alarm_state("⚠️ 过低", "#f2dede", "#a94442")
+            self.set_alarm_state("⚠️ too low", "#f2dede", "#a94442")
         else:
-            self.set_alarm_state("正常", "#dff0d8", "#3c763d")
+            self.set_alarm_state("✅ Normal", "#dff0d8", "#3c763d")
 
     def set_alarm_state(self, text, bg_color, text_color):
         self.status_label.setText(text)
@@ -215,7 +215,7 @@ class TempPlotWidget(QWidget):
         self.setup_plot()
 
     def setup_ui(self):
-        # 主布局：水平布局（左：控制区，右：图表）
+        # 主布局：水平布局
         main_layout = QHBoxLayout(self)
         main_layout.setContentsMargins(8, 8, 8, 8)
         main_layout.setSpacing(10)
@@ -288,7 +288,7 @@ class RhPlotWidget(QWidget):
         self.setup_plot()
 
     def setup_ui(self):
-        # 主布局：水平布局（左：控制区，右：图表）
+        # 主布局：水平布局
         main_layout = QHBoxLayout(self)
         main_layout.setContentsMargins(8, 8, 8, 8)
         main_layout.setSpacing(10)
